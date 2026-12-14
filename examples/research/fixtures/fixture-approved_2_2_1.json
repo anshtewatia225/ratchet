@@ -1,0 +1,502 @@
+{
+  "run": {
+    "id": "fixture-approved:2/2:1",
+    "parentRunId": "fixture-approved",
+    "rootRunId": "fixture-approved",
+    "workflow": "subagent",
+    "workflowVersion": 1,
+    "input": {
+      "topic": "How do durable workflows work: open problems"
+    },
+    "status": "completed",
+    "leaseOwner": null,
+    "leaseEpoch": 1,
+    "leaseExpiresAt": null,
+    "wakeAt": null,
+    "wakeRequested": false,
+    "cancelRequested": false,
+    "nextSeq": 12,
+    "forkedFromRunId": null,
+    "forkedFromStepId": null,
+    "overrides": null,
+    "result": {
+      "topic": "How do durable workflows work: open problems",
+      "findings": "Summary of How do durable workflows work: open problems: three sources agree on the main points; one open question remains.",
+      "turns": 3
+    },
+    "error": null,
+    "costUsd": 0.000274,
+    "inputTokens": 591,
+    "outputTokens": 101,
+    "llmCalls": 3,
+    "claims": 1,
+    "createdAt": "2026-12-14T22:37:54.759Z",
+    "updatedAt": "2026-12-14T22:37:54.776Z",
+    "completedAt": "2026-12-14T22:37:54.776Z"
+  },
+  "events": [
+    {
+      "type": "RunStarted",
+      "payload": {
+        "workflow": "subagent",
+        "version": 1,
+        "input": {
+          "topic": "How do durable workflows work: open problems"
+        }
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 0,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.775Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "1",
+      "stepName": "turn-0",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 1,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.775Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "1",
+      "stepName": "turn-0",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: How do durable workflows work: open problems"
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Searching for How do durable workflows work: open problems.",
+          "toolCalls": [
+            {
+              "id": "call_7f8f1a27_0",
+              "name": "web_search",
+              "arguments": {
+                "query": "How do durable workflows work: open problems"
+              }
+            }
+          ],
+          "stopReason": "tool_use",
+          "usage": {
+            "inputTokens": 33,
+            "outputTokens": 38
+          }
+        },
+        "usage": {
+          "inputTokens": 33,
+          "outputTokens": 38
+        },
+        "costUsd": 0.00005575,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 2,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.775Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "2",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 3,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.775Z"
+    },
+    {
+      "type": "ToolCompleted",
+      "stepId": "2",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "tool": "web_search",
+        "args": {
+          "query": "How do durable workflows work: open problems"
+        },
+        "result": [
+          {
+            "title": "How do durable workflows work: open problems - source 1",
+            "url": "https://example.com/e3837816/0",
+            "snippet": "Finding 1 about How do durable workflows work: open problems (ref e3830)."
+          },
+          {
+            "title": "How do durable workflows work: open problems - source 2",
+            "url": "https://example.com/e3837816/1",
+            "snippet": "Finding 2 about How do durable workflows work: open problems (ref e3831)."
+          },
+          {
+            "title": "How do durable workflows work: open problems - source 3",
+            "url": "https://example.com/e3837816/2",
+            "snippet": "Finding 3 about How do durable workflows work: open problems (ref e3832)."
+          }
+        ],
+        "durationMs": 0,
+        "attempts": 1,
+        "idempotencyKey": "fixture-approved:2/2:1:2",
+        "semantics": "idempotent"
+      },
+      "source": "untrusted",
+      "taint": [
+        "tool:web_search"
+      ],
+      "runId": "fixture-approved:2/2:1",
+      "seq": 4,
+      "leaseEpoch": 1,
+      "createdAt": "2026-12-14T22:37:54.776Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "3",
+      "stepName": "turn-1",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 5,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.776Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "3",
+      "stepName": "turn-1",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: How do durable workflows work: open problems"
+            },
+            {
+              "role": "assistant",
+              "content": "Searching for How do durable workflows work: open problems.",
+              "toolCalls": [
+                {
+                  "id": "call_7f8f1a27_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "How do durable workflows work: open problems"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_7f8f1a27_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"How do durable workflows work: open problems - source 1\",\"url\":\"https://example.com/e3837816/0\",\"snippet\":\"Finding 1 about How do durable workflows work: open problems (ref e3830).\"},{\"title\":\"How do durable workflows work: open problems - source 2\",\"url\":\"https://example.com/e3837816/1\",\"snippet\":\"Finding 2 about How do durable workflows work: open problems (ref e3831).\"},{\"title\":\"How do durable workflows work: open problems - source 3\",\"url\":\"https://example.com/e3837816/2\",\"snippet\":\"Finding 3 about How do durable workflows work: open problems (ref e3832).\"}]",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Narrowing down.",
+          "toolCalls": [
+            {
+              "id": "call_774dfcca_0",
+              "name": "web_search",
+              "arguments": {
+                "query": "How do durable workflows work: open problems recent results"
+              }
+            }
+          ],
+          "stopReason": "tool_use",
+          "usage": {
+            "inputTokens": 193,
+            "outputTokens": 31
+          }
+        },
+        "usage": {
+          "inputTokens": 193,
+          "outputTokens": 31
+        },
+        "costUsd": 0.000087,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 6,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.776Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "4",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 7,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.776Z"
+    },
+    {
+      "type": "ToolCompleted",
+      "stepId": "4",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "tool": "web_search",
+        "args": {
+          "query": "How do durable workflows work: open problems recent results"
+        },
+        "result": [
+          {
+            "title": "How do durable workflows work: open problems recent results - source 1",
+            "url": "https://example.com/06d00043/0",
+            "snippet": "Finding 1 about How do durable workflows work: open problems recent results (ref 06d00)."
+          },
+          {
+            "title": "How do durable workflows work: open problems recent results - source 2",
+            "url": "https://example.com/06d00043/1",
+            "snippet": "Finding 2 about How do durable workflows work: open problems recent results (ref 06d01)."
+          },
+          {
+            "title": "How do durable workflows work: open problems recent results - source 3",
+            "url": "https://example.com/06d00043/2",
+            "snippet": "Finding 3 about How do durable workflows work: open problems recent results (ref 06d02)."
+          }
+        ],
+        "durationMs": 0,
+        "attempts": 1,
+        "idempotencyKey": "fixture-approved:2/2:1:4",
+        "semantics": "idempotent"
+      },
+      "source": "untrusted",
+      "taint": [
+        "tool:web_search"
+      ],
+      "runId": "fixture-approved:2/2:1",
+      "seq": 8,
+      "leaseEpoch": 1,
+      "createdAt": "2026-12-14T22:37:54.776Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "5",
+      "stepName": "turn-2",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 9,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.776Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "5",
+      "stepName": "turn-2",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: How do durable workflows work: open problems"
+            },
+            {
+              "role": "assistant",
+              "content": "Searching for How do durable workflows work: open problems.",
+              "toolCalls": [
+                {
+                  "id": "call_7f8f1a27_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "How do durable workflows work: open problems"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_7f8f1a27_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"How do durable workflows work: open problems - source 1\",\"url\":\"https://example.com/e3837816/0\",\"snippet\":\"Finding 1 about How do durable workflows work: open problems (ref e3830).\"},{\"title\":\"How do durable workflows work: open problems - source 2\",\"url\":\"https://example.com/e3837816/1\",\"snippet\":\"Finding 2 about How do durable workflows work: open problems (ref e3831).\"},{\"title\":\"How do durable workflows work: open problems - source 3\",\"url\":\"https://example.com/e3837816/2\",\"snippet\":\"Finding 3 about How do durable workflows work: open problems (ref e3832).\"}]",
+              "isError": false
+            },
+            {
+              "role": "assistant",
+              "content": "Narrowing down.",
+              "toolCalls": [
+                {
+                  "id": "call_774dfcca_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "How do durable workflows work: open problems recent results"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_774dfcca_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"How do durable workflows work: open problems recent results - source 1\",\"url\":\"https://example.com/06d00043/0\",\"snippet\":\"Finding 1 about How do durable workflows work: open problems recent results (ref 06d00).\"},{\"title\":\"How do durable workflows work: open problems recent results - source 2\",\"url\":\"https://example.com/06d00043/1\",\"snippet\":\"Finding 2 about How do durable workflows work: open problems recent results (ref 06d01).\"},{\"title\":\"How do durable workflows work: open problems recent results - source 3\",\"url\":\"https://example.com/06d00043/2\",\"snippet\":\"Finding 3 about How do durable workflows work: open problems recent results (ref 06d02).\"}]",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Summary of How do durable workflows work: open problems: three sources agree on the main points; one open question remains.",
+          "toolCalls": [],
+          "stopReason": "end_turn",
+          "usage": {
+            "inputTokens": 365,
+            "outputTokens": 32
+          }
+        },
+        "usage": {
+          "inputTokens": 365,
+          "outputTokens": 32
+        },
+        "costUsd": 0.00013125,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 10,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.776Z"
+    },
+    {
+      "type": "RunCompleted",
+      "payload": {
+        "result": {
+          "topic": "How do durable workflows work: open problems",
+          "findings": "Summary of How do durable workflows work: open problems: three sources agree on the main points; one open question remains.",
+          "turns": 3
+        }
+      },
+      "runId": "fixture-approved:2/2:1",
+      "seq": 11,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.776Z"
+    }
+  ]
+}

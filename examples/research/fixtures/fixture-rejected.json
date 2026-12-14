@@ -1,0 +1,437 @@
+{
+  "run": {
+    "id": "fixture-rejected",
+    "parentRunId": null,
+    "rootRunId": "fixture-rejected",
+    "workflow": "research",
+    "workflowVersion": 1,
+    "input": {
+      "question": "Should agents be durable?"
+    },
+    "status": "completed",
+    "leaseOwner": null,
+    "leaseEpoch": 5,
+    "leaseExpiresAt": null,
+    "wakeAt": null,
+    "wakeRequested": false,
+    "cancelRequested": false,
+    "nextSeq": 18,
+    "forkedFromRunId": null,
+    "forkedFromStepId": null,
+    "overrides": null,
+    "result": {
+      "published": false,
+      "decision": "reject",
+      "draft": "Report: Should agents be durable: background: Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.\nShould..."
+    },
+    "error": null,
+    "costUsd": 0.0016769999999999999,
+    "inputTokens": 159,
+    "outputTokens": 80,
+    "llmCalls": 2,
+    "claims": 5,
+    "createdAt": "2026-12-14T22:37:54.756Z",
+    "updatedAt": "2026-12-14T22:37:54.781Z",
+    "completedAt": "2026-12-14T22:37:54.781Z"
+  },
+  "events": [
+    {
+      "type": "RunStarted",
+      "payload": {
+        "workflow": "research",
+        "version": 1,
+        "input": {
+          "question": "Should agents be durable?"
+        }
+      },
+      "runId": "fixture-rejected",
+      "seq": 0,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.764Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "1",
+      "stepName": "plan",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected",
+      "seq": 1,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.764Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "1",
+      "stepName": "plan",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-large",
+        "request": {
+          "model": "mock-large",
+          "system": "Split the question into exactly 3 research topics. Reply as JSON: {\"topics\": [...]}.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Should agents be durable?"
+            }
+          ],
+          "metadata": {
+            "scenario": "research.plan"
+          }
+        },
+        "response": {
+          "model": "mock-large",
+          "text": "{\"topics\":[\"Should agents be durable: background\",\"Should agents be durable: current approaches\",\"Should agents be durable: open problems\"]}",
+          "toolCalls": [],
+          "stopReason": "end_turn",
+          "usage": {
+            "inputTokens": 28,
+            "outputTokens": 36
+          }
+        },
+        "usage": {
+          "inputTokens": 28,
+          "outputTokens": 36
+        },
+        "costUsd": 0.000624,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-rejected",
+      "seq": 2,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.765Z"
+    },
+    {
+      "type": "ChildSpawned",
+      "stepId": "2/0:1",
+      "stepName": "sub-agent 1",
+      "stepKind": "child",
+      "payload": {
+        "childRunId": "fixture-rejected:2/0:1",
+        "workflow": "subagent",
+        "input": {
+          "topic": "Should agents be durable: background"
+        }
+      },
+      "runId": "fixture-rejected",
+      "seq": 3,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.765Z"
+    },
+    {
+      "type": "ChildSpawned",
+      "stepId": "2/1:1",
+      "stepName": "sub-agent 2",
+      "stepKind": "child",
+      "payload": {
+        "childRunId": "fixture-rejected:2/1:1",
+        "workflow": "subagent",
+        "input": {
+          "topic": "Should agents be durable: current approaches"
+        }
+      },
+      "runId": "fixture-rejected",
+      "seq": 4,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.765Z"
+    },
+    {
+      "type": "ChildSpawned",
+      "stepId": "2/2:1",
+      "stepName": "sub-agent 3",
+      "stepKind": "child",
+      "payload": {
+        "childRunId": "fixture-rejected:2/2:1",
+        "workflow": "subagent",
+        "input": {
+          "topic": "Should agents be durable: open problems"
+        }
+      },
+      "runId": "fixture-rejected",
+      "seq": 5,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.765Z"
+    },
+    {
+      "type": "RunSuspended",
+      "payload": {
+        "waitingOn": [
+          "2/0:1",
+          "2/1:1",
+          "2/2:1"
+        ],
+        "wakeAt": null
+      },
+      "runId": "fixture-rejected",
+      "seq": 6,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.766Z"
+    },
+    {
+      "type": "ChildCompleted",
+      "stepId": "2/0:1",
+      "stepName": "sub-agent 1",
+      "stepKind": "child",
+      "payload": {
+        "childRunId": "fixture-rejected:2/0:1",
+        "status": "completed",
+        "result": {
+          "topic": "Should agents be durable: background",
+          "findings": "Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.",
+          "turns": 3
+        }
+      },
+      "runId": "fixture-rejected",
+      "seq": 7,
+      "leaseEpoch": 2,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.778Z"
+    },
+    {
+      "type": "RunSuspended",
+      "payload": {
+        "waitingOn": [
+          "2/1:1",
+          "2/2:1"
+        ],
+        "wakeAt": null
+      },
+      "runId": "fixture-rejected",
+      "seq": 8,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 2,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.778Z"
+    },
+    {
+      "type": "ChildCompleted",
+      "stepId": "2/1:1",
+      "stepName": "sub-agent 2",
+      "stepKind": "child",
+      "payload": {
+        "childRunId": "fixture-rejected:2/1:1",
+        "status": "completed",
+        "result": {
+          "topic": "Should agents be durable: current approaches",
+          "findings": "Summary of Should agents be durable: current approaches: three sources agree on the main points; one open question remains.",
+          "turns": 3
+        }
+      },
+      "runId": "fixture-rejected",
+      "seq": 9,
+      "leaseEpoch": 3,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "RunSuspended",
+      "payload": {
+        "waitingOn": [
+          "2/2:1"
+        ],
+        "wakeAt": null
+      },
+      "runId": "fixture-rejected",
+      "seq": 10,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 3,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "ChildCompleted",
+      "stepId": "2/2:1",
+      "stepName": "sub-agent 3",
+      "stepKind": "child",
+      "payload": {
+        "childRunId": "fixture-rejected:2/2:1",
+        "status": "completed",
+        "result": {
+          "topic": "Should agents be durable: open problems",
+          "findings": "Summary of Should agents be durable: open problems: three sources agree on the main points; one open question remains.",
+          "turns": 3
+        }
+      },
+      "runId": "fixture-rejected",
+      "seq": 11,
+      "leaseEpoch": 4,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "3",
+      "stepName": "draft",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected",
+      "seq": 12,
+      "leaseEpoch": 4,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "3",
+      "stepName": "draft",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-large",
+        "request": {
+          "model": "mock-large",
+          "system": "Write a short report from the findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Should agents be durable: background: Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.\nShould agents be durable: current approaches: Summary of Should agents be durable: current approaches: three sources agree on the main points; one open question remains.\nShould agents be durable: open problems: Summary of Should agents be durable: open problems: three sources agree on the main points; one open question remains."
+            }
+          ],
+          "metadata": {
+            "scenario": "research.draft"
+          }
+        },
+        "response": {
+          "model": "mock-large",
+          "text": "Report: Should agents be durable: background: Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.\nShould...",
+          "toolCalls": [],
+          "stopReason": "end_turn",
+          "usage": {
+            "inputTokens": 131,
+            "outputTokens": 44
+          }
+        },
+        "usage": {
+          "inputTokens": 131,
+          "outputTokens": 44
+        },
+        "costUsd": 0.001053,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-rejected",
+      "seq": 13,
+      "leaseEpoch": 4,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "ApprovalRequested",
+      "stepId": "4",
+      "stepName": "publish?",
+      "stepKind": "approval",
+      "payload": {
+        "signalKey": "4",
+        "kind": "manual",
+        "reason": "Review the draft before it is published",
+        "payload": {
+          "question": "Should agents be durable?",
+          "draft": "Report: Should agents be durable: background: Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.\nShould..."
+        },
+        "timeoutAt": "2026-12-15T22:37:54.779Z"
+      },
+      "runId": "fixture-rejected",
+      "seq": 14,
+      "leaseEpoch": 4,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.780Z"
+    },
+    {
+      "type": "RunSuspended",
+      "payload": {
+        "waitingOn": [
+          "4"
+        ],
+        "wakeAt": "2026-12-15T22:37:54.779Z"
+      },
+      "runId": "fixture-rejected",
+      "seq": 15,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 4,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.780Z"
+    },
+    {
+      "type": "ApprovalResolved",
+      "stepId": "4",
+      "stepName": "publish?",
+      "stepKind": "approval",
+      "payload": {
+        "signalKey": "4",
+        "decision": "reject",
+        "by": "recorder",
+        "note": "too short",
+        "result": null
+      },
+      "runId": "fixture-rejected",
+      "seq": 16,
+      "leaseEpoch": 5,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.781Z"
+    },
+    {
+      "type": "RunCompleted",
+      "payload": {
+        "result": {
+          "published": false,
+          "decision": "reject",
+          "draft": "Report: Should agents be durable: background: Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.\nShould..."
+        }
+      },
+      "runId": "fixture-rejected",
+      "seq": 17,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 5,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.781Z"
+    }
+  ]
+}

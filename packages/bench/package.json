@@ -1,0 +1,18 @@
+{
+    "name": "@ratchet/bench",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "dependencies": {
+        "@ratchet/chaos": "workspace:*",
+        "@ratchet/core": "workspace:*",
+        "@ratchet/examples-research": "workspace:*",
+        "@ratchet/llm": "workspace:*",
+        "@ratchet/store-pg": "workspace:*",
+        "@ratchet/worker": "workspace:*",
+        "pg": "^8.23.1"
+    }
+}

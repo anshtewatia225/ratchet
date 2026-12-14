@@ -1,0 +1,502 @@
+{
+  "run": {
+    "id": "fixture-approved:2/0:1",
+    "parentRunId": "fixture-approved",
+    "rootRunId": "fixture-approved",
+    "workflow": "subagent",
+    "workflowVersion": 1,
+    "input": {
+      "topic": "How do durable workflows work: background"
+    },
+    "status": "completed",
+    "leaseOwner": null,
+    "leaseEpoch": 1,
+    "leaseExpiresAt": null,
+    "wakeAt": null,
+    "wakeRequested": false,
+    "cancelRequested": false,
+    "nextSeq": 12,
+    "forkedFromRunId": null,
+    "forkedFromStepId": null,
+    "overrides": null,
+    "result": {
+      "topic": "How do durable workflows work: background",
+      "findings": "Summary of How do durable workflows work: background: three sources agree on the main points; one open question remains.",
+      "turns": 3
+    },
+    "error": null,
+    "costUsd": 0.00026575000000000004,
+    "inputTokens": 573,
+    "outputTokens": 98,
+    "llmCalls": 3,
+    "claims": 1,
+    "createdAt": "2026-12-14T22:37:54.759Z",
+    "updatedAt": "2026-12-14T22:37:54.772Z",
+    "completedAt": "2026-12-14T22:37:54.772Z"
+  },
+  "events": [
+    {
+      "type": "RunStarted",
+      "payload": {
+        "workflow": "subagent",
+        "version": 1,
+        "input": {
+          "topic": "How do durable workflows work: background"
+        }
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 0,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.766Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "1",
+      "stepName": "turn-0",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 1,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.766Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "1",
+      "stepName": "turn-0",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: How do durable workflows work: background"
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Searching for How do durable workflows work: background.",
+          "toolCalls": [
+            {
+              "id": "call_82e3bfd1_0",
+              "name": "web_search",
+              "arguments": {
+                "query": "How do durable workflows work: background"
+              }
+            }
+          ],
+          "stopReason": "tool_use",
+          "usage": {
+            "inputTokens": 32,
+            "outputTokens": 37
+          }
+        },
+        "usage": {
+          "inputTokens": 32,
+          "outputTokens": 37
+        },
+        "costUsd": 0.00005425,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 2,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.766Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "2",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 3,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.768Z"
+    },
+    {
+      "type": "ToolCompleted",
+      "stepId": "2",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "tool": "web_search",
+        "args": {
+          "query": "How do durable workflows work: background"
+        },
+        "result": [
+          {
+            "title": "How do durable workflows work: background - source 1",
+            "url": "https://example.com/410a80de/0",
+            "snippet": "Finding 1 about How do durable workflows work: background (ref 410a0)."
+          },
+          {
+            "title": "How do durable workflows work: background - source 2",
+            "url": "https://example.com/410a80de/1",
+            "snippet": "Finding 2 about How do durable workflows work: background (ref 410a1)."
+          },
+          {
+            "title": "How do durable workflows work: background - source 3",
+            "url": "https://example.com/410a80de/2",
+            "snippet": "Finding 3 about How do durable workflows work: background (ref 410a2)."
+          }
+        ],
+        "durationMs": 1,
+        "attempts": 1,
+        "idempotencyKey": "fixture-approved:2/0:1:2",
+        "semantics": "idempotent"
+      },
+      "source": "untrusted",
+      "taint": [
+        "tool:web_search"
+      ],
+      "runId": "fixture-approved:2/0:1",
+      "seq": 4,
+      "leaseEpoch": 1,
+      "createdAt": "2026-12-14T22:37:54.769Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "3",
+      "stepName": "turn-1",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 5,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.769Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "3",
+      "stepName": "turn-1",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: How do durable workflows work: background"
+            },
+            {
+              "role": "assistant",
+              "content": "Searching for How do durable workflows work: background.",
+              "toolCalls": [
+                {
+                  "id": "call_82e3bfd1_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "How do durable workflows work: background"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_82e3bfd1_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"How do durable workflows work: background - source 1\",\"url\":\"https://example.com/410a80de/0\",\"snippet\":\"Finding 1 about How do durable workflows work: background (ref 410a0).\"},{\"title\":\"How do durable workflows work: background - source 2\",\"url\":\"https://example.com/410a80de/1\",\"snippet\":\"Finding 2 about How do durable workflows work: background (ref 410a1).\"},{\"title\":\"How do durable workflows work: background - source 3\",\"url\":\"https://example.com/410a80de/2\",\"snippet\":\"Finding 3 about How do durable workflows work: background (ref 410a2).\"}]",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Narrowing down.",
+          "toolCalls": [
+            {
+              "id": "call_14fed20d_0",
+              "name": "web_search",
+              "arguments": {
+                "query": "How do durable workflows work: background recent results"
+              }
+            }
+          ],
+          "stopReason": "tool_use",
+          "usage": {
+            "inputTokens": 187,
+            "outputTokens": 30
+          }
+        },
+        "usage": {
+          "inputTokens": 187,
+          "outputTokens": 30
+        },
+        "costUsd": 0.00008425,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 6,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.769Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "4",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 7,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.769Z"
+    },
+    {
+      "type": "ToolCompleted",
+      "stepId": "4",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "tool": "web_search",
+        "args": {
+          "query": "How do durable workflows work: background recent results"
+        },
+        "result": [
+          {
+            "title": "How do durable workflows work: background recent results - source 1",
+            "url": "https://example.com/ddfeccfb/0",
+            "snippet": "Finding 1 about How do durable workflows work: background recent results (ref ddfe0)."
+          },
+          {
+            "title": "How do durable workflows work: background recent results - source 2",
+            "url": "https://example.com/ddfeccfb/1",
+            "snippet": "Finding 2 about How do durable workflows work: background recent results (ref ddfe1)."
+          },
+          {
+            "title": "How do durable workflows work: background recent results - source 3",
+            "url": "https://example.com/ddfeccfb/2",
+            "snippet": "Finding 3 about How do durable workflows work: background recent results (ref ddfe2)."
+          }
+        ],
+        "durationMs": 0,
+        "attempts": 1,
+        "idempotencyKey": "fixture-approved:2/0:1:4",
+        "semantics": "idempotent"
+      },
+      "source": "untrusted",
+      "taint": [
+        "tool:web_search"
+      ],
+      "runId": "fixture-approved:2/0:1",
+      "seq": 8,
+      "leaseEpoch": 1,
+      "createdAt": "2026-12-14T22:37:54.769Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "5",
+      "stepName": "turn-2",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 9,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.769Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "5",
+      "stepName": "turn-2",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: How do durable workflows work: background"
+            },
+            {
+              "role": "assistant",
+              "content": "Searching for How do durable workflows work: background.",
+              "toolCalls": [
+                {
+                  "id": "call_82e3bfd1_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "How do durable workflows work: background"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_82e3bfd1_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"How do durable workflows work: background - source 1\",\"url\":\"https://example.com/410a80de/0\",\"snippet\":\"Finding 1 about How do durable workflows work: background (ref 410a0).\"},{\"title\":\"How do durable workflows work: background - source 2\",\"url\":\"https://example.com/410a80de/1\",\"snippet\":\"Finding 2 about How do durable workflows work: background (ref 410a1).\"},{\"title\":\"How do durable workflows work: background - source 3\",\"url\":\"https://example.com/410a80de/2\",\"snippet\":\"Finding 3 about How do durable workflows work: background (ref 410a2).\"}]",
+              "isError": false
+            },
+            {
+              "role": "assistant",
+              "content": "Narrowing down.",
+              "toolCalls": [
+                {
+                  "id": "call_14fed20d_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "How do durable workflows work: background recent results"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_14fed20d_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"How do durable workflows work: background recent results - source 1\",\"url\":\"https://example.com/ddfeccfb/0\",\"snippet\":\"Finding 1 about How do durable workflows work: background recent results (ref ddfe0).\"},{\"title\":\"How do durable workflows work: background recent results - source 2\",\"url\":\"https://example.com/ddfeccfb/1\",\"snippet\":\"Finding 2 about How do durable workflows work: background recent results (ref ddfe1).\"},{\"title\":\"How do durable workflows work: background recent results - source 3\",\"url\":\"https://example.com/ddfeccfb/2\",\"snippet\":\"Finding 3 about How do durable workflows work: background recent results (ref ddfe2).\"}]",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Summary of How do durable workflows work: background: three sources agree on the main points; one open question remains.",
+          "toolCalls": [],
+          "stopReason": "end_turn",
+          "usage": {
+            "inputTokens": 354,
+            "outputTokens": 31
+          }
+        },
+        "usage": {
+          "inputTokens": 354,
+          "outputTokens": 31
+        },
+        "costUsd": 0.00012725,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 10,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.769Z"
+    },
+    {
+      "type": "RunCompleted",
+      "payload": {
+        "result": {
+          "topic": "How do durable workflows work: background",
+          "findings": "Summary of How do durable workflows work: background: three sources agree on the main points; one open question remains.",
+          "turns": 3
+        }
+      },
+      "runId": "fixture-approved:2/0:1",
+      "seq": 11,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.772Z"
+    }
+  ]
+}

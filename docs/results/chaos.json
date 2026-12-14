@@ -1,0 +1,114 @@
+{
+  "config": {
+    "runs": 500,
+    "workers": 6,
+    "concurrency": 6,
+    "seed": 1,
+    "killEveryMs": 1500,
+    "crashProbability": 0.004,
+    "pauseProbability": 0.0015,
+    "leaseMs": 2000,
+    "timeoutMs": 900000,
+    "out": "docs/results"
+  },
+  "environment": {
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "cores": "12",
+    "node": "v26.13.1",
+    "postgres": "19.0"
+  },
+  "durationMs": 216171,
+  "runs": {
+    "roots": 500,
+    "total": 1251,
+    "ops": {
+      "child": 751,
+      "step": 2911,
+      "llm": 1906,
+      "fail": 496,
+      "sleep": 748,
+      "tool": 1419,
+      "parallel": 673,
+      "approval": 559
+    },
+    "byStatus": {
+      "completed": 500
+    }
+  },
+  "faults": {
+    "externalKills": 125,
+    "selfCrashes": 83,
+    "zombiePauses": 26,
+    "staleWritesRejected": 44,
+    "workerProcesses": 214
+  },
+  "llm": {
+    "calls": 2046,
+    "reissuedAfterFailover": 140,
+    "reissuedTokens": 548,
+    "totalTokens": 8031
+  },
+  "oracle": {
+    "compared": 500,
+    "mismatches": []
+  },
+  "invariants": [
+    {
+      "name": "Every run reached a terminal state",
+      "ok": true,
+      "detail": "0 runs not finished"
+    },
+    {
+      "name": "Event log is contiguous per run (seq 0..n-1, no gaps)",
+      "ok": true,
+      "detail": "0 runs with gaps"
+    },
+    {
+      "name": "No step completed twice",
+      "ok": true,
+      "detail": "0 duplicate completions"
+    },
+    {
+      "name": "No approval resolved twice",
+      "ok": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "name": "No write from a stale lease (epochs never go backwards in the log)",
+      "ok": true,
+      "detail": "0 events written by an older epoch after a newer one"
+    },
+    {
+      "name": "Exactly one terminal event per run",
+      "ok": true,
+      "detail": "0 runs violate"
+    },
+    {
+      "name": "Runs projection equals a fold of the event log",
+      "ok": true,
+      "detail": "0 runs differ"
+    },
+    {
+      "name": "At-most-once side effects executed at most once",
+      "ok": true,
+      "detail": "0 effects executed more than once (max attempts 1)"
+    },
+    {
+      "name": "Every recorded tool result corresponds to an effect that really happened",
+      "ok": true,
+      "detail": "0 tool results with no effect"
+    },
+    {
+      "name": "Idempotent effects deduplicated by idempotency key",
+      "ok": true,
+      "detail": "982 effects; 23 were re-executed after a crash and deduplicated by key"
+    },
+    {
+      "name": "LLM calls re-issued only after the lease changed hands (calls per step ≤ claims of the run)",
+      "ok": true,
+      "detail": "0 steps called more often than their run was claimed"
+    }
+  ],
+  "passed": true
+}

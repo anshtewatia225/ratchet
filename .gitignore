@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.data/
+.env
+*.log
+coverage/
+packages/dashboard/dist/
+.vite/
+
+# Private docs: interview prep and internal planning (kept locally, not published)
+docs/notes/
+docs/ROADMAP.md
+docs/LINUX-CHECKLIST.md
+handoff/

@@ -1,0 +1,502 @@
+{
+  "run": {
+    "id": "fixture-rejected:2/2:1",
+    "parentRunId": "fixture-rejected",
+    "rootRunId": "fixture-rejected",
+    "workflow": "subagent",
+    "workflowVersion": 1,
+    "input": {
+      "topic": "Should agents be durable: open problems"
+    },
+    "status": "completed",
+    "leaseOwner": null,
+    "leaseEpoch": 1,
+    "leaseExpiresAt": null,
+    "wakeAt": null,
+    "wakeRequested": false,
+    "cancelRequested": false,
+    "nextSeq": 12,
+    "forkedFromRunId": null,
+    "forkedFromStepId": null,
+    "overrides": null,
+    "result": {
+      "topic": "Should agents be durable: open problems",
+      "findings": "Summary of Should agents be durable: open problems: three sources agree on the main points; one open question remains.",
+      "turns": 3
+    },
+    "error": null,
+    "costUsd": 0.00026025,
+    "inputTokens": 561,
+    "outputTokens": 96,
+    "llmCalls": 3,
+    "claims": 1,
+    "createdAt": "2026-12-14T22:37:54.765Z",
+    "updatedAt": "2026-12-14T22:37:54.779Z",
+    "completedAt": "2026-12-14T22:37:54.779Z"
+  },
+  "events": [
+    {
+      "type": "RunStarted",
+      "payload": {
+        "workflow": "subagent",
+        "version": 1,
+        "input": {
+          "topic": "Should agents be durable: open problems"
+        }
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 0,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "1",
+      "stepName": "turn-0",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 1,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "1",
+      "stepName": "turn-0",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: Should agents be durable: open problems"
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Searching for Should agents be durable: open problems.",
+          "toolCalls": [
+            {
+              "id": "call_9d19bb3f_0",
+              "name": "web_search",
+              "arguments": {
+                "query": "Should agents be durable: open problems"
+              }
+            }
+          ],
+          "stopReason": "tool_use",
+          "usage": {
+            "inputTokens": 31,
+            "outputTokens": 36
+          }
+        },
+        "usage": {
+          "inputTokens": 31,
+          "outputTokens": 36
+        },
+        "costUsd": 0.00005275,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 2,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "2",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 3,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "ToolCompleted",
+      "stepId": "2",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "tool": "web_search",
+        "args": {
+          "query": "Should agents be durable: open problems"
+        },
+        "result": [
+          {
+            "title": "Should agents be durable: open problems - source 1",
+            "url": "https://example.com/4f72fac4/0",
+            "snippet": "Finding 1 about Should agents be durable: open problems (ref 4f720)."
+          },
+          {
+            "title": "Should agents be durable: open problems - source 2",
+            "url": "https://example.com/4f72fac4/1",
+            "snippet": "Finding 2 about Should agents be durable: open problems (ref 4f721)."
+          },
+          {
+            "title": "Should agents be durable: open problems - source 3",
+            "url": "https://example.com/4f72fac4/2",
+            "snippet": "Finding 3 about Should agents be durable: open problems (ref 4f722)."
+          }
+        ],
+        "durationMs": 0,
+        "attempts": 1,
+        "idempotencyKey": "fixture-rejected:2/2:1:2",
+        "semantics": "idempotent"
+      },
+      "source": "untrusted",
+      "taint": [
+        "tool:web_search"
+      ],
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 4,
+      "leaseEpoch": 1,
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "3",
+      "stepName": "turn-1",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 5,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "3",
+      "stepName": "turn-1",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: Should agents be durable: open problems"
+            },
+            {
+              "role": "assistant",
+              "content": "Searching for Should agents be durable: open problems.",
+              "toolCalls": [
+                {
+                  "id": "call_9d19bb3f_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "Should agents be durable: open problems"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_9d19bb3f_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"Should agents be durable: open problems - source 1\",\"url\":\"https://example.com/4f72fac4/0\",\"snippet\":\"Finding 1 about Should agents be durable: open problems (ref 4f720).\"},{\"title\":\"Should agents be durable: open problems - source 2\",\"url\":\"https://example.com/4f72fac4/1\",\"snippet\":\"Finding 2 about Should agents be durable: open problems (ref 4f721).\"},{\"title\":\"Should agents be durable: open problems - source 3\",\"url\":\"https://example.com/4f72fac4/2\",\"snippet\":\"Finding 3 about Should agents be durable: open problems (ref 4f722).\"}]",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Narrowing down.",
+          "toolCalls": [
+            {
+              "id": "call_3eba895e_0",
+              "name": "web_search",
+              "arguments": {
+                "query": "Should agents be durable: open problems recent results"
+              }
+            }
+          ],
+          "stopReason": "tool_use",
+          "usage": {
+            "inputTokens": 183,
+            "outputTokens": 30
+          }
+        },
+        "usage": {
+          "inputTokens": 183,
+          "outputTokens": 30
+        },
+        "costUsd": 0.00008325,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 6,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "4",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 7,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "ToolCompleted",
+      "stepId": "4",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "tool": "web_search",
+        "args": {
+          "query": "Should agents be durable: open problems recent results"
+        },
+        "result": [
+          {
+            "title": "Should agents be durable: open problems recent results - source 1",
+            "url": "https://example.com/6b47af15/0",
+            "snippet": "Finding 1 about Should agents be durable: open problems recent results (ref 6b470)."
+          },
+          {
+            "title": "Should agents be durable: open problems recent results - source 2",
+            "url": "https://example.com/6b47af15/1",
+            "snippet": "Finding 2 about Should agents be durable: open problems recent results (ref 6b471)."
+          },
+          {
+            "title": "Should agents be durable: open problems recent results - source 3",
+            "url": "https://example.com/6b47af15/2",
+            "snippet": "Finding 3 about Should agents be durable: open problems recent results (ref 6b472)."
+          }
+        ],
+        "durationMs": 0,
+        "attempts": 1,
+        "idempotencyKey": "fixture-rejected:2/2:1:4",
+        "semantics": "idempotent"
+      },
+      "source": "untrusted",
+      "taint": [
+        "tool:web_search"
+      ],
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 8,
+      "leaseEpoch": 1,
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "5",
+      "stepName": "turn-2",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 9,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "5",
+      "stepName": "turn-2",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: Should agents be durable: open problems"
+            },
+            {
+              "role": "assistant",
+              "content": "Searching for Should agents be durable: open problems.",
+              "toolCalls": [
+                {
+                  "id": "call_9d19bb3f_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "Should agents be durable: open problems"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_9d19bb3f_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"Should agents be durable: open problems - source 1\",\"url\":\"https://example.com/4f72fac4/0\",\"snippet\":\"Finding 1 about Should agents be durable: open problems (ref 4f720).\"},{\"title\":\"Should agents be durable: open problems - source 2\",\"url\":\"https://example.com/4f72fac4/1\",\"snippet\":\"Finding 2 about Should agents be durable: open problems (ref 4f721).\"},{\"title\":\"Should agents be durable: open problems - source 3\",\"url\":\"https://example.com/4f72fac4/2\",\"snippet\":\"Finding 3 about Should agents be durable: open problems (ref 4f722).\"}]",
+              "isError": false
+            },
+            {
+              "role": "assistant",
+              "content": "Narrowing down.",
+              "toolCalls": [
+                {
+                  "id": "call_3eba895e_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "Should agents be durable: open problems recent results"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_3eba895e_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"Should agents be durable: open problems recent results - source 1\",\"url\":\"https://example.com/6b47af15/0\",\"snippet\":\"Finding 1 about Should agents be durable: open problems recent results (ref 6b470).\"},{\"title\":\"Should agents be durable: open problems recent results - source 2\",\"url\":\"https://example.com/6b47af15/1\",\"snippet\":\"Finding 2 about Should agents be durable: open problems recent results (ref 6b471).\"},{\"title\":\"Should agents be durable: open problems recent results - source 3\",\"url\":\"https://example.com/6b47af15/2\",\"snippet\":\"Finding 3 about Should agents be durable: open problems recent results (ref 6b472).\"}]",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Summary of Should agents be durable: open problems: three sources agree on the main points; one open question remains.",
+          "toolCalls": [],
+          "stopReason": "end_turn",
+          "usage": {
+            "inputTokens": 347,
+            "outputTokens": 30
+          }
+        },
+        "usage": {
+          "inputTokens": 347,
+          "outputTokens": 30
+        },
+        "costUsd": 0.00012425,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 10,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    },
+    {
+      "type": "RunCompleted",
+      "payload": {
+        "result": {
+          "topic": "Should agents be durable: open problems",
+          "findings": "Summary of Should agents be durable: open problems: three sources agree on the main points; one open question remains.",
+          "turns": 3
+        }
+      },
+      "runId": "fixture-rejected:2/2:1",
+      "seq": 11,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.779Z"
+    }
+  ]
+}

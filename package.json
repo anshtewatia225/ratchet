@@ -1,0 +1,39 @@
+{
+  "name": "ratchet",
+  "private": true,
+  "type": "module",
+  "description": "Durable execution for LLM agents. Kill -9 mid-run, resume without repeating any completed LLM call.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:start": "tsx scripts/db.ts start",
+    "db:reset": "tsx scripts/db.ts reset",
+    "migrate": "tsx packages/store-pg/src/migrate-cli.ts",
+    "dev": "tsx scripts/dev.ts",
+    "demo": "tsx scripts/dev.ts --demo",
+    "worker": "tsx packages/worker/src/main.ts",
+    "server": "tsx packages/server/src/main.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "chaos": "tsx packages/chaos/src/cli.ts",
+    "bench": "tsx packages/bench/src/cli.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "19.0.0-beta.20",
+    "eslint": "^10.17.0",
+    "fast-check": "^4.11.0",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "run": {
+    "id": "fixture-rejected:2/0:1",
+    "parentRunId": "fixture-rejected",
+    "rootRunId": "fixture-rejected",
+    "workflow": "subagent",
+    "workflowVersion": 1,
+    "input": {
+      "topic": "Should agents be durable: background"
+    },
+    "status": "completed",
+    "leaseOwner": null,
+    "leaseEpoch": 1,
+    "leaseExpiresAt": null,
+    "wakeAt": null,
+    "wakeRequested": false,
+    "cancelRequested": false,
+    "nextSeq": 12,
+    "forkedFromRunId": null,
+    "forkedFromStepId": null,
+    "overrides": null,
+    "result": {
+      "topic": "Should agents be durable: background",
+      "findings": "Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.",
+      "turns": 3
+    },
+    "error": null,
+    "costUsd": 0.0002525,
+    "inputTokens": 545,
+    "outputTokens": 93,
+    "llmCalls": 3,
+    "claims": 1,
+    "createdAt": "2026-12-14T22:37:54.765Z",
+    "updatedAt": "2026-12-14T22:37:54.778Z",
+    "completedAt": "2026-12-14T22:37:54.778Z"
+  },
+  "events": [
+    {
+      "type": "RunStarted",
+      "payload": {
+        "workflow": "subagent",
+        "version": 1,
+        "input": {
+          "topic": "Should agents be durable: background"
+        }
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 0,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "1",
+      "stepName": "turn-0",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 1,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "1",
+      "stepName": "turn-0",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: Should agents be durable: background"
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Searching for Should agents be durable: background.",
+          "toolCalls": [
+            {
+              "id": "call_c172e199_0",
+              "name": "web_search",
+              "arguments": {
+                "query": "Should agents be durable: background"
+              }
+            }
+          ],
+          "stopReason": "tool_use",
+          "usage": {
+            "inputTokens": 31,
+            "outputTokens": 34
+          }
+        },
+        "usage": {
+          "inputTokens": 31,
+          "outputTokens": 34
+        },
+        "costUsd": 0.00005025,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 2,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "2",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 3,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "ToolCompleted",
+      "stepId": "2",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "tool": "web_search",
+        "args": {
+          "query": "Should agents be durable: background"
+        },
+        "result": [
+          {
+            "title": "Should agents be durable: background - source 1",
+            "url": "https://example.com/0280b1d4/0",
+            "snippet": "Finding 1 about Should agents be durable: background (ref 02800)."
+          },
+          {
+            "title": "Should agents be durable: background - source 2",
+            "url": "https://example.com/0280b1d4/1",
+            "snippet": "Finding 2 about Should agents be durable: background (ref 02801)."
+          },
+          {
+            "title": "Should agents be durable: background - source 3",
+            "url": "https://example.com/0280b1d4/2",
+            "snippet": "Finding 3 about Should agents be durable: background (ref 02802)."
+          }
+        ],
+        "durationMs": 0,
+        "attempts": 1,
+        "idempotencyKey": "fixture-rejected:2/0:1:2",
+        "semantics": "idempotent"
+      },
+      "source": "untrusted",
+      "taint": [
+        "tool:web_search"
+      ],
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 4,
+      "leaseEpoch": 1,
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "3",
+      "stepName": "turn-1",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 5,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "3",
+      "stepName": "turn-1",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: Should agents be durable: background"
+            },
+            {
+              "role": "assistant",
+              "content": "Searching for Should agents be durable: background.",
+              "toolCalls": [
+                {
+                  "id": "call_c172e199_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "Should agents be durable: background"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_c172e199_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"Should agents be durable: background - source 1\",\"url\":\"https://example.com/0280b1d4/0\",\"snippet\":\"Finding 1 about Should agents be durable: background (ref 02800).\"},{\"title\":\"Should agents be durable: background - source 2\",\"url\":\"https://example.com/0280b1d4/1\",\"snippet\":\"Finding 2 about Should agents be durable: background (ref 02801).\"},{\"title\":\"Should agents be durable: background - source 3\",\"url\":\"https://example.com/0280b1d4/2\",\"snippet\":\"Finding 3 about Should agents be durable: background (ref 02802).\"}]",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Narrowing down.",
+          "toolCalls": [
+            {
+              "id": "call_7a5458d3_0",
+              "name": "web_search",
+              "arguments": {
+                "query": "Should agents be durable: background recent results"
+              }
+            }
+          ],
+          "stopReason": "tool_use",
+          "usage": {
+            "inputTokens": 177,
+            "outputTokens": 29
+          }
+        },
+        "usage": {
+          "inputTokens": 177,
+          "outputTokens": 29
+        },
+        "costUsd": 0.0000805,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 6,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "4",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 7,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "ToolCompleted",
+      "stepId": "4",
+      "stepName": "web_search",
+      "stepKind": "tool",
+      "payload": {
+        "tool": "web_search",
+        "args": {
+          "query": "Should agents be durable: background recent results"
+        },
+        "result": [
+          {
+            "title": "Should agents be durable: background recent results - source 1",
+            "url": "https://example.com/ffb4f625/0",
+            "snippet": "Finding 1 about Should agents be durable: background recent results (ref ffb40)."
+          },
+          {
+            "title": "Should agents be durable: background recent results - source 2",
+            "url": "https://example.com/ffb4f625/1",
+            "snippet": "Finding 2 about Should agents be durable: background recent results (ref ffb41)."
+          },
+          {
+            "title": "Should agents be durable: background recent results - source 3",
+            "url": "https://example.com/ffb4f625/2",
+            "snippet": "Finding 3 about Should agents be durable: background recent results (ref ffb42)."
+          }
+        ],
+        "durationMs": 0,
+        "attempts": 1,
+        "idempotencyKey": "fixture-rejected:2/0:1:4",
+        "semantics": "idempotent"
+      },
+      "source": "untrusted",
+      "taint": [
+        "tool:web_search"
+      ],
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 8,
+      "leaseEpoch": 1,
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "StepStarted",
+      "stepId": "5",
+      "stepName": "turn-2",
+      "stepKind": "llm",
+      "payload": {
+        "attempt": 1
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 9,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.777Z"
+    },
+    {
+      "type": "LlmCompleted",
+      "stepId": "5",
+      "stepName": "turn-2",
+      "stepKind": "llm",
+      "payload": {
+        "provider": "mock",
+        "model": "mock-small",
+        "request": {
+          "model": "mock-small",
+          "system": "You are a research sub-agent. Use web_search, then summarize your findings.",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Research: Should agents be durable: background"
+            },
+            {
+              "role": "assistant",
+              "content": "Searching for Should agents be durable: background.",
+              "toolCalls": [
+                {
+                  "id": "call_c172e199_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "Should agents be durable: background"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_c172e199_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"Should agents be durable: background - source 1\",\"url\":\"https://example.com/0280b1d4/0\",\"snippet\":\"Finding 1 about Should agents be durable: background (ref 02800).\"},{\"title\":\"Should agents be durable: background - source 2\",\"url\":\"https://example.com/0280b1d4/1\",\"snippet\":\"Finding 2 about Should agents be durable: background (ref 02801).\"},{\"title\":\"Should agents be durable: background - source 3\",\"url\":\"https://example.com/0280b1d4/2\",\"snippet\":\"Finding 3 about Should agents be durable: background (ref 02802).\"}]",
+              "isError": false
+            },
+            {
+              "role": "assistant",
+              "content": "Narrowing down.",
+              "toolCalls": [
+                {
+                  "id": "call_7a5458d3_0",
+                  "name": "web_search",
+                  "arguments": {
+                    "query": "Should agents be durable: background recent results"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "toolCallId": "call_7a5458d3_0",
+              "name": "web_search",
+              "content": "[{\"title\":\"Should agents be durable: background recent results - source 1\",\"url\":\"https://example.com/ffb4f625/0\",\"snippet\":\"Finding 1 about Should agents be durable: background recent results (ref ffb40).\"},{\"title\":\"Should agents be durable: background recent results - source 2\",\"url\":\"https://example.com/ffb4f625/1\",\"snippet\":\"Finding 2 about Should agents be durable: background recent results (ref ffb41).\"},{\"title\":\"Should agents be durable: background recent results - source 3\",\"url\":\"https://example.com/ffb4f625/2\",\"snippet\":\"Finding 3 about Should agents be durable: background recent results (ref ffb42).\"}]",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "web_search",
+              "description": "Search the web and return the top results.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          ],
+          "metadata": {
+            "scenario": "research.subagent"
+          }
+        },
+        "response": {
+          "model": "mock-small",
+          "text": "Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.",
+          "toolCalls": [],
+          "stopReason": "end_turn",
+          "usage": {
+            "inputTokens": 337,
+            "outputTokens": 30
+          }
+        },
+        "usage": {
+          "inputTokens": 337,
+          "outputTokens": 30
+        },
+        "costUsd": 0.00012175,
+        "latencyMs": 0,
+        "attempts": 1,
+        "attemptErrors": []
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 10,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.778Z"
+    },
+    {
+      "type": "RunCompleted",
+      "payload": {
+        "result": {
+          "topic": "Should agents be durable: background",
+          "findings": "Summary of Should agents be durable: background: three sources agree on the main points; one open question remains.",
+          "turns": 3
+        }
+      },
+      "runId": "fixture-rejected:2/0:1",
+      "seq": 11,
+      "stepId": null,
+      "stepName": null,
+      "stepKind": null,
+      "leaseEpoch": 1,
+      "source": "trusted",
+      "taint": [],
+      "createdAt": "2026-12-14T22:37:54.778Z"
+    }
+  ]
+}

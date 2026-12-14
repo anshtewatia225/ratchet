@@ -1,0 +1,130 @@
+{
+  "env": {
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "cores": 12,
+    "memoryGb": 17,
+    "node": "v26.13.1",
+    "postgres": "19.0 (embedded-postgres, local loopback)",
+    "quick": false,
+    "date": "2026-12-14"
+  },
+  "overhead": {
+    "steps": 500,
+    "stepP50Ms": 8.2,
+    "stepP99Ms": 13.9,
+    "appendP50Ms": 4,
+    "appendP99Ms": 6.7,
+    "stepsPerSecSingleRun": 115
+  },
+  "storage": {
+    "events": 8400,
+    "totalBytesIncludingIndexes": 2662400,
+    "bytesPerEvent": 317,
+    "avgPayloadBytes": 93
+  },
+  "throughput": [
+    {
+      "workers": 1,
+      "synchronousCommit": true,
+      "runs": 200,
+      "steps": 4000,
+      "seconds": 17.8,
+      "stepsPerSec": 225,
+      "runsPerSec": 11.2,
+      "commitsPerSec": 757
+    },
+    {
+      "workers": 2,
+      "synchronousCommit": true,
+      "runs": 200,
+      "steps": 4000,
+      "seconds": 8.8,
+      "stepsPerSec": 453,
+      "runsPerSec": 22.6,
+      "commitsPerSec": 990
+    },
+    {
+      "workers": 4,
+      "synchronousCommit": true,
+      "runs": 200,
+      "steps": 4000,
+      "seconds": 9.9,
+      "stepsPerSec": 402,
+      "runsPerSec": 20.1,
+      "commitsPerSec": 1258
+    },
+    {
+      "workers": 8,
+      "synchronousCommit": true,
+      "runs": 200,
+      "steps": 4000,
+      "seconds": 15.4,
+      "stepsPerSec": 260,
+      "runsPerSec": 13,
+      "commitsPerSec": 681
+    },
+    {
+      "workers": 8,
+      "synchronousCommit": false,
+      "runs": 200,
+      "steps": 4000,
+      "seconds": 10.8,
+      "stepsPerSec": 369,
+      "runsPerSec": 18.5,
+      "commitsPerSec": 839
+    }
+  ],
+  "recovery": [
+    {
+      "leaseMs": 1000,
+      "heartbeatMs": 333,
+      "recoveryP50Ms": 960,
+      "recoveryMaxMs": 987,
+      "heartbeatWritesPerRunPerMin": 180
+    },
+    {
+      "leaseMs": 2000,
+      "heartbeatMs": 666,
+      "recoveryP50Ms": 1758,
+      "recoveryMaxMs": 1834,
+      "heartbeatWritesPerRunPerMin": 90
+    },
+    {
+      "leaseMs": 5000,
+      "heartbeatMs": 1666,
+      "recoveryP50Ms": 4747,
+      "recoveryMaxMs": 4833,
+      "heartbeatWritesPerRunPerMin": 36
+    },
+    {
+      "leaseMs": 10000,
+      "heartbeatMs": 3333,
+      "recoveryP50Ms": 9740,
+      "recoveryMaxMs": 9788,
+      "heartbeatWritesPerRunPerMin": 18
+    }
+  ],
+  "wastedWork": {
+    "trials": 200,
+    "llmCallsPerRun": 10,
+    "durableRepeatedCallsPerCrash": 0.5,
+    "naiveRepeatedCallsPerCrash": 4.6,
+    "durableWastedTokenPct": 4.2,
+    "naiveWastedTokenPct": 31.2
+  },
+  "agentLoopGrowth": [
+    {
+      "turn": 0,
+      "llmEventBytes": 818
+    },
+    {
+      "turn": 1,
+      "llmEventBytes": 1542
+    },
+    {
+      "turn": 2,
+      "llmEventBytes": 2334
+    }
+  ]
+}

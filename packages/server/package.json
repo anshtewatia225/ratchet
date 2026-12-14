@@ -1,0 +1,17 @@
+{
+  "name": "@ratchet/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@ratchet/core": "workspace:*",
+    "@ratchet/store-pg": "workspace:*",
+    "@ratchet/worker": "workspace:*",
+    "fastify": "^5.12.9",
+    "zod": "^4.6.7"
+  }
+}
