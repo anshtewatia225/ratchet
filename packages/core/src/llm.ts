@@ -42,6 +42,11 @@ export interface LlmResponse {
   toolCalls: LlmToolCall[];
   stopReason: 'end_turn' | 'tool_use' | 'max_tokens' | 'other';
   usage: Usage;
+  /**
+   * USD cost of this call, set by the executor and journaled with the response, so a workflow can
+   * enforce a cost budget that comes out the same on replay.
+   */
+  costUsd?: number;
 }
 
 export interface LlmCallContext {

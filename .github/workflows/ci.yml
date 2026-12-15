@@ -25,6 +25,8 @@ jobs:
       # Admin URLs: tests and chaos create a fresh database per test file / batch.
       TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
       CHAOS_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      # Agent and sandbox tests run real pytest on the practice task.
+      RATCHET_TEST_PYTHON: python
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -34,6 +36,10 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint

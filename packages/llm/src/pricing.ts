@@ -11,6 +11,7 @@ export const PRICES: Record<string, { input: number; output: number }> = {
 };
 
 export const pricing: PricingFn = (_provider, model, usage) => {
+  if (usage.costUsd !== undefined) return usage.costUsd; // provider-reported cost wins
   const p = PRICES[model];
   if (!p) return 0;
   return (usage.inputTokens * p.input + usage.outputTokens * p.output) / 1_000_000;

@@ -589,8 +589,8 @@ export class RunExecution {
         await this.append([this.ev('StepFailed', id, name, 'llm', { error, durationMs: latencyMs, attempts })]);
         throw new StepFailedError(id, name, error);
       }
-      const response = toJson(resp);
-      const costUsd = this.deps.pricing?.(providerKey, response.model, response.usage) ?? 0;
+      const costUsd = resp.usage.costUsd ?? this.deps.pricing?.(providerKey, resp.model, resp.usage) ?? 0;
+      const response = toJson({ ...resp, costUsd });
       await this.append([
         this.ev('LlmCompleted', id, name, 'llm', {
           provider: providerKey,

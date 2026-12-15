@@ -8,7 +8,9 @@
     "./spawn": "./src/spawn.ts"
   },
   "dependencies": {
+    "@ratchet/agent": "workspace:*",
     "@ratchet/chaos": "workspace:*",
+    "@ratchet/sandbox": "workspace:*",
     "@ratchet/core": "workspace:*",
     "@ratchet/examples-research": "workspace:*",
     "@ratchet/llm": "workspace:*",

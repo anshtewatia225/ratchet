@@ -14,7 +14,14 @@ const SerializedErrorSchema = z.object({
   data: z.unknown().optional(),
 });
 
-export const Usage = z.object({ inputTokens: z.number(), outputTokens: z.number() });
+export const Usage = z.object({
+  inputTokens: z.number(),
+  outputTokens: z.number(),
+  /** Input tokens served from the provider's prompt cache (a subset of inputTokens). */
+  cachedInputTokens: z.number().optional(),
+  /** Cost as reported by the provider (e.g. OpenRouter usage accounting). Preferred over price tables. */
+  costUsd: z.number().optional(),
+});
 export type Usage = z.infer<typeof Usage>;
 
 export const ApprovalDecision = z.enum(['approve', 'reject', 'timeout', 'retry', 'mark_done', 'fail']);

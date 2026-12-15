@@ -15,6 +15,18 @@ export interface FaultConfig {
   crashAtWrite?: number;
   /** Deterministic: freeze for pauseMs just before the Nth write of this process (1-based). */
   pauseAtWrite?: number;
+  /**
+   * Deterministic: crash just before the first write containing an event of this type, optionally
+   * with this step name. Env form: "ToolCompleted" or "ToolCompleted:edit_file". Unlike
+   * crashAtWrite, this does not break when the number of earlier writes changes.
+   */
+  crashBefore?: { type: string; stepName?: string };
+}
+
+export function parseCrashBefore(s: string | undefined): FaultConfig['crashBefore'] {
+  if (!s) return undefined;
+  const [type, stepName] = s.split(':');
+  return type ? { type, ...(stepName ? { stepName } : {}) } : undefined;
 }
 
 export function hardKill(): never {
@@ -34,7 +46,7 @@ export function faultHooks(
 ): ExecutionHooks | undefined {
   const crashP = cfg.crashProbability ?? 0;
   const pauseP = cfg.pauseProbability ?? 0;
-  if (crashP <= 0 && pauseP <= 0 && !cfg.crashAtWrite && !cfg.pauseAtWrite) return undefined;
+  if (crashP <= 0 && pauseP <= 0 && !cfg.crashAtWrite && !cfg.pauseAtWrite && !cfg.crashBefore) return undefined;
   const rand = prng(cfg.seed ?? process.pid);
   const crash = actions.crash ?? hardKill;
   const pause = actions.pause ?? freezeProcess;
@@ -42,6 +54,11 @@ export function faultHooks(
   return {
     beforeAppend: ({ runId, events }) => {
       writes++;
+      const cb = cfg.crashBefore;
+      if (cb && events.some((e) => e.type === cb.type && (!cb.stepName || e.stepName === cb.stepName))) {
+        actions.log?.(`fault: crash before writing ${cb.type}${cb.stepName ? ` (${cb.stepName})` : ''} for ${runId}`);
+        crash();
+      }
       if (writes === cfg.crashAtWrite) {
         actions.log?.(`fault: crash at write ${writes} (${events[0]?.type}) for ${runId}`);
         crash();

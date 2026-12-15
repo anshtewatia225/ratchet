@@ -11,6 +11,18 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
+      '@ratchet/agent':
+        specifier: workspace:*
+        version: link:packages/agent
+      '@ratchet/core':
+        specifier: workspace:*
+        version: link:packages/core
+      '@ratchet/llm':
+        specifier: workspace:*
+        version: link:packages/llm
+      '@ratchet/sandbox':
+        specifier: workspace:*
+        version: link:packages/sandbox
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -53,6 +65,21 @@ importers:
       '@ratchet/llm':
         specifier: workspace:*
         version: link:../../packages/llm
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+
+  packages/agent:
+    dependencies:
+      '@ratchet/core':
+        specifier: workspace:*
+        version: link:../core
+      '@ratchet/llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@ratchet/sandbox':
+        specifier: workspace:*
+        version: link:../sandbox
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -152,6 +179,8 @@ importers:
         specifier: workspace:*
         version: link:../core
 
+  packages/sandbox: {}
+
   packages/server:
     dependencies:
       '@fastify/static':
@@ -191,6 +220,9 @@ importers:
 
   packages/worker:
     dependencies:
+      '@ratchet/agent':
+        specifier: workspace:*
+        version: link:../agent
       '@ratchet/chaos':
         specifier: workspace:*
         version: link:../chaos
@@ -203,6 +235,9 @@ importers:
       '@ratchet/llm':
         specifier: workspace:*
         version: link:../llm
+      '@ratchet/sandbox':
+        specifier: workspace:*
+        version: link:../sandbox
       '@ratchet/store-pg':
         specifier: workspace:*
         version: link:../store-pg

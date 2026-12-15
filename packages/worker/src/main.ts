@@ -3,10 +3,12 @@
 //   MOCK_LATENCY_MS="min-max", MOCK_FAULTS='{"rateLimit":0.1}'
 //   RATCHET_CHAOS=1 (record effects in chaos tables)
 //   RATCHET_FAULT_CRASH_PROB, RATCHET_FAULT_PAUSE_PROB, RATCHET_FAULT_PAUSE_MS, RATCHET_FAULT_SEED
+//   RATCHET_FAULT_CRASH_BEFORE="ToolCompleted:shell" (hard-kill before that event is written)
+//   RATCHET_SANDBOX_ROOT (agent worktrees; default .data/sandboxes), OPENROUTER_API_KEY
 //   LOG=json|pretty|quiet
 import { PgStore } from '@ratchet/store-pg';
 import { CHAOS_TABLES_SQL } from '@ratchet/chaos';
-import { faultHooks } from './faults.ts';
+import { faultHooks, parseCrashBefore } from './faults.ts';
 import { buildRuntime, parseRange } from './runtime.ts';
 import { Worker } from './worker.ts';
 
@@ -49,6 +51,7 @@ const runtime = buildRuntime({
   mockLatencyMs: parseRange(env.MOCK_LATENCY_MS, [0, 0]),
   mockFaults: env.MOCK_FAULTS ? JSON.parse(env.MOCK_FAULTS) : undefined,
   seed: num('RATCHET_FAULT_SEED', process.pid),
+  sandboxRoot: env.RATCHET_SANDBOX_ROOT,
 });
 
 const worker = new Worker({
@@ -69,6 +72,7 @@ const worker = new Worker({
         seed: num('RATCHET_FAULT_SEED', process.pid),
         crashAtWrite: env.RATCHET_FAULT_CRASH_AT_WRITE ? Number(env.RATCHET_FAULT_CRASH_AT_WRITE) : undefined,
         pauseAtWrite: env.RATCHET_FAULT_PAUSE_AT_WRITE ? Number(env.RATCHET_FAULT_PAUSE_AT_WRITE) : undefined,
+        crashBefore: parseCrashBefore(env.RATCHET_FAULT_CRASH_BEFORE),
       },
       { log: (m) => log(m) },
     ),
