@@ -53,7 +53,7 @@ interface WireResponse {
     prompt_tokens_details?: { cached_tokens?: number };
     cost?: number;
   };
-  error?: { message?: string; code?: number | string };
+  error?: { message?: string; code?: number | string; metadata?: { raw?: unknown; provider_name?: string } };
 }
 
 export function toWireMessages(req: LlmRequest): WireMessage[] {
@@ -114,6 +114,15 @@ function retryAfterMs(h: Headers): number | undefined {
   if (Number.isFinite(secs)) return Math.min(secs * 1000, 120_000);
   const at = Date.parse(v);
   return Number.isFinite(at) ? Math.max(0, Math.min(at - Date.now(), 120_000)) : undefined;
+}
+
+/** OpenRouter's top-level message is often just "Provider returned error"; the cause is in metadata. */
+function describeError(e: NonNullable<WireResponse['error']>): string {
+  const msg = e.message ?? 'unknown';
+  const raw = e.metadata?.raw;
+  if (raw === undefined || raw === null || raw === '') return msg;
+  const detail = (typeof raw === 'string' ? raw : JSON.stringify(raw)).slice(0, 300);
+  return `${msg}${e.metadata?.provider_name ? ` (${e.metadata.provider_name})` : ''}: ${detail}`;
 }
 
 function errorForStatus(status: number, message: string, h?: Headers): LlmProviderError {
@@ -181,12 +190,12 @@ export class OpenAICompatibleProvider implements LlmProvider {
       if (res.ok) throw new LlmProviderError('server', `non-JSON response: ${text.slice(0, 200)}`);
     }
     if (!res.ok) {
-      throw errorForStatus(res.status, `HTTP ${res.status}: ${body.error?.message ?? text.slice(0, 300)}`, res.headers);
+      throw errorForStatus(res.status, `HTTP ${res.status}: ${body.error ? describeError(body.error) : text.slice(0, 300)}`, res.headers);
     }
     // OpenRouter sometimes reports an upstream failure inside a 200 response.
     if (body.error) {
       const code = Number(body.error.code);
-      throw errorForStatus(Number.isFinite(code) ? code : 502, `provider error: ${body.error.message ?? 'unknown'}`);
+      throw errorForStatus(Number.isFinite(code) ? code : 502, `provider error: ${describeError(body.error)}`);
     }
     const choice = body.choices?.[0];
     if (!choice?.message) throw new LlmProviderError('server', 'response has no choices');

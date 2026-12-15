@@ -127,6 +127,14 @@ describe('OpenAICompatibleProvider', () => {
     });
   }
 
+  it("includes OpenRouter's metadata.raw (the real cause) in the error message", async () => {
+    const f = fakeFetch(429, {
+      error: { message: 'Provider returned error', code: 429, metadata: { raw: 'm is temporarily rate-limited upstream', provider_name: 'Acme' } },
+    });
+    const err = await provider(f.fn).complete(req, ctx()).catch((e) => e);
+    expect(err.message).toBe('HTTP 429: Provider returned error (Acme): m is temporarily rate-limited upstream');
+  });
+
   it('treats an error inside a 200 response (OpenRouter upstream failure) as an error', async () => {
     const f = fakeFetch(200, { error: { message: 'upstream died', code: 502 } });
     const err = await provider(f.fn).complete(req, ctx()).catch((e) => e);

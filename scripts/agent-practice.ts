@@ -82,7 +82,9 @@ const printNew = async () => {
 };
 const timer = setInterval(() => void printNew(), 250);
 const claim = (await store.claimRun('cli', 600_000))!;
-const outcome = await new RunExecution({ store, registry, providers, defaultProvider: values.provider, pricing }, claim).start();
+// Free models on OpenRouter often return 429 when their upstream is busy: back off for up to about a minute.
+const patience = values.provider === 'mock' ? {} : { backoffBaseMs: 2000, llmMaxAttempts: 8 };
+const outcome = await new RunExecution({ store, registry, providers, defaultProvider: values.provider, pricing, ...patience }, claim).start();
 clearInterval(timer);
 await printNew();
 
