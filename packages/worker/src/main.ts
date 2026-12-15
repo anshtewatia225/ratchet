@@ -5,6 +5,7 @@
 //   RATCHET_FAULT_CRASH_PROB, RATCHET_FAULT_PAUSE_PROB, RATCHET_FAULT_PAUSE_MS, RATCHET_FAULT_SEED
 //   RATCHET_FAULT_CRASH_BEFORE="ToolCompleted:shell" (hard-kill before that event is written)
 //   RATCHET_SANDBOX_ROOT (agent worktrees; default .data/sandboxes), OPENROUTER_API_KEY
+//   RATCHET_LLM_BACKOFF_MS, RATCHET_LLM_MAX_ATTEMPTS (retries of rate-limited or failed LLM calls)
 //   LOG=json|pretty|quiet
 import { PgStore } from '@ratchet/store-pg';
 import { CHAOS_TABLES_SQL } from '@ratchet/chaos';
@@ -64,6 +65,8 @@ const worker = new Worker({
   log,
   executor: {
     ...runtime,
+    ...(env.RATCHET_LLM_BACKOFF_MS ? { backoffBaseMs: Number(env.RATCHET_LLM_BACKOFF_MS) } : {}),
+    ...(env.RATCHET_LLM_MAX_ATTEMPTS ? { llmMaxAttempts: Number(env.RATCHET_LLM_MAX_ATTEMPTS) } : {}),
     hooks: faultHooks(
       {
         crashProbability: num('RATCHET_FAULT_CRASH_PROB', 0),

@@ -21,7 +21,9 @@
     "format": "prettier --write .",
     "chaos": "tsx packages/chaos/src/cli.ts",
     "bench": "tsx packages/bench/src/cli.ts",
-    "agent:practice": "tsx scripts/agent-practice.ts"
+    "agent:practice": "tsx scripts/agent-practice.ts",
+    "agent:suite": "tsx scripts/agent-suite.ts",
+    "agent:kill-live": "tsx scripts/agent-kill-live.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
